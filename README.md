@@ -15,7 +15,7 @@ The language model only splits citations into fields, under a JSON schema, and a
 
 ![RefCheck on the built-in sample: two verified, one cited with the wrong year, one fabricated](docs/demo.png)
 
-## Results (real APIs, 2026-12-01)
+## Results (real APIs, 2026-12-01 and 12-02)
 
 ### References written by language models (tier 4, 84 references)
 
@@ -28,7 +28,7 @@ Three Claude models were asked, with no tools, for six journal articles on each 
 | claude-sonnet-5-5 | 30 | – | – | 30 / 30 |
 | **all** | **84** | **10 / 10** | **18 / 18** | **52 / 52** |
 
-Nothing fabricated or wrong was reported as **Verified**, and nothing came back "Could not check". What the models got wrong is the reason a checker has to compare fields, not just look titles up: claude-haiku-5-5 invented no papers, but 8 of its 30 references were real papers cited wrongly — mostly a correct title with a DOI that belongs to a different paper, and one list of 19 authors whose last 11 are not on the paper. Across the three models, four more had only a wrong given name or issue number (not scored).
+Nothing fabricated or wrong was reported as **Verified**, and nothing came back "Could not check". The parser and Claude extraction give the same table. "Flagged" means reported **Cited wrongly** with the wrong fields shown (13 of 18 with Claude extraction, 14 with the parser) or **Not found** (the other 4–5: real papers cited with a wrong title *and* a wrong journal or DOI, so nothing in the citation identifies the work any more). What the models got wrong is the reason a checker has to compare fields, not just look titles up: claude-haiku-5-5 invented no papers, but 8 of its 30 references were real papers cited wrongly — mostly a correct title with a DOI that belongs to a different paper, and one list of 19 authors whose last 11 are not on the paper. Across the three models, four more had only a wrong given name or issue number (not scored).
 
 These are the numbers after fixing what the first run on this tier exposed. **First run: 10 / 10, 16 / 18, 49 / 52** — it missed a co-author swap (co-authors were not checked), the 19-author list, British vs American spelling ("sulphonamide"), an MLA "article 1870" read as the year, and a book matched to a review of that book. Each fix has a test, and the 200-reference set below was re-run afterwards with no regressions.
 
@@ -36,16 +36,16 @@ These are the numbers after fixing what the first run on this tier exposed. **Fi
 
 Run against the live services from a home connection without a Crossref contact address (public pool):
 
-| | parser only | with Claude extraction (earlier run) |
+| | parser only (12-01) | with Claude extraction (12-02) |
 |---|---|---|
-| fabricated references reported **Not found** (n = 60) | **60 / 60** (100%) | 55 / 60 (91.7%) |
-| — `hard` tier / `chimera` tier | 100% / 100% | 86.7% / 96.7% |
+| fabricated references reported **Not found** (n = 60) | **60 / 60** (100%) | **60 / 60** (100%) |
+| — `hard` tier / `chimera` tier | 100% / 100% | 100% / 100% |
 | real references falsely flagged (n = 100) | **0 / 100** | **0 / 100** |
 | injected errors flagged on the right field (n = 40) | 39 / 40 (97.5%) | 39 / 40 (97.5%) |
-| could not check (upstream unavailable) | 0 | 5 |
+| could not check (upstream unavailable) | 0 | 0 |
 | fabricated references reported as **Verified** | **0** | **0** |
 
-The parser column is from the run after the tier-4 fixes; the Claude-extraction column is from the run before them. In the earlier runs every miss on a fabricated reference was "Could not check" (Semantic Scholar and arXiv both rate-limiting at that moment), never "Verified", so differences between runs are mostly upstream availability. Raw per-reference results: [`eval/results/`](eval/results/). This set's citations are machine-formatted, which is why the parser alone does as well as the model here; the model earns its place on messy, hand-typed lists.
+Both columns are from runs after the tier-4 fixes. In earlier runs (before the limiter fixes) some fabricated references came back "Could not check" when Semantic Scholar and arXiv were both rate-limiting — never "Verified" — so differences between runs are mostly upstream availability. Raw per-reference results: [`eval/results/`](eval/results/). This set's citations are machine-formatted, which is why the parser alone does as well as the model here; the model earns its place on messy, hand-typed lists.
 
 ## Try it
 
