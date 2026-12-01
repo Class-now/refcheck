@@ -187,7 +187,7 @@ export async function openLibrarySearch(ctx, { title, author, isbn }, rows = 3) 
   const q = new URLSearchParams({ limit: String(rows), fields: 'key,title,subtitle,author_name,first_publish_year,publish_year,publisher,isbn' });
   if (isbn) q.set('isbn', isbn);
   else {
-    q.set('title', title.slice(0, 200));
+    q.set('title', title.split(/:\s/)[0].slice(0, 200)); // catalogues often lack the subtitle
     if (author) q.set('author', author);
   }
   const res = await ctx.limiters.openlibrary.run(() => ctx.fetch(`https://openlibrary.org/search.json?${q}`, { headers: headers(ctx) }));

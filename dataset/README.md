@@ -23,4 +23,4 @@ Labelled citations used to measure RefCheck. The data and `build_eval.py` were p
 ## Known gaps
 
 - No Japanese-language references (CiNii, J-STAGE).
-- The fabricated tiers are constructed, not sampled from a language model's actual output; a set of references written by an LLM is the natural next tier.
+- The fabricated tiers here are constructed. References actually written by language models are tier 4, a separate hand-labelled set in [`llm/`](llm/README.md) (84 references from three Claude models).

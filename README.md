@@ -17,18 +17,35 @@ The language model only splits citations into fields, under a JSON schema, and a
 
 ## Results (real APIs, 2026-12-01)
 
-On the 200-reference evaluation set, run against the live services from a home connection without a Crossref contact address (public pool):
+### References written by language models (tier 4, 84 references)
 
-| | parser only | with Claude extraction |
+Three Claude models were asked, with no tools, for six journal articles on each of five topics — the way a student asks a chatbot. Every reference was then labelled by hand against Crossref and doi.org ([`dataset/llm/`](dataset/llm/README.md)).
+
+| model | references | fabricated → **Not found** | wrong citations flagged | correct citations → **Verified** |
+|---|---|---|---|---|
+| claude-haiku-4-5 | 24 | **10 / 10** | **10 / 10** | 3 / 3 |
+| claude-haiku-5-5 | 30 | – | **8 / 8** | 19 / 19 |
+| claude-sonnet-5-5 | 30 | – | – | 30 / 30 |
+| **all** | **84** | **10 / 10** | **18 / 18** | **52 / 52** |
+
+Nothing fabricated or wrong was reported as **Verified**, and nothing came back "Could not check". What the models got wrong is the reason a checker has to compare fields, not just look titles up: claude-haiku-5-5 invented no papers, but 8 of its 30 references were real papers cited wrongly — mostly a correct title with a DOI that belongs to a different paper, and one list of 19 authors whose last 11 are not on the paper. Across the three models, four more had only a wrong given name or issue number (not scored).
+
+These are the numbers after fixing what the first run on this tier exposed. **First run: 10 / 10, 16 / 18, 49 / 52** — it missed a co-author swap (co-authors were not checked), the 19-author list, British vs American spelling ("sulphonamide"), an MLA "article 1870" read as the year, and a book matched to a review of that book. Each fix has a test, and the 200-reference set below was re-run afterwards with no regressions.
+
+### Constructed set (200 references)
+
+Run against the live services from a home connection without a Crossref contact address (public pool):
+
+| | parser only | with Claude extraction (earlier run) |
 |---|---|---|
-| fabricated references reported **Not found** (n = 60) | **59 / 60** (98.3%) | 55 / 60 (91.7%) |
-| — `hard` tier / `chimera` tier | 96.7% / 100% | 86.7% / 96.7% |
+| fabricated references reported **Not found** (n = 60) | **60 / 60** (100%) | 55 / 60 (91.7%) |
+| — `hard` tier / `chimera` tier | 100% / 100% | 86.7% / 96.7% |
 | real references falsely flagged (n = 100) | **0 / 100** | **0 / 100** |
 | injected errors flagged on the right field (n = 40) | 39 / 40 (97.5%) | 39 / 40 (97.5%) |
-| could not check (upstream unavailable) | 1 | 5 |
+| could not check (upstream unavailable) | 0 | 5 |
 | fabricated references reported as **Verified** | **0** | **0** |
 
-Every miss on fabricated references was "Could not check" (Semantic Scholar and arXiv both rate-limited at that moment), never "Verified"; the two columns were run one after the other, so the difference between them is upstream availability, not extraction. Raw per-reference results: [`eval/results/`](eval/results/). The evaluation set's citations are machine-formatted, which is why the parser alone does as well as the model here; the model earns its place on messy, hand-typed lists.
+The parser column is from the run after the tier-4 fixes; the Claude-extraction column is from the run before them. In the earlier runs every miss on a fabricated reference was "Could not check" (Semantic Scholar and arXiv both rate-limiting at that moment), never "Verified", so differences between runs are mostly upstream availability. Raw per-reference results: [`eval/results/`](eval/results/). This set's citations are machine-formatted, which is why the parser alone does as well as the model here; the model earns its place on messy, hand-typed lists.
 
 ## Try it
 
@@ -39,10 +56,11 @@ Every miss on fabricated references was "Could not check" (Semantic Scholar and 
 ## Tests and evaluation
 
 ```
-npm test                                  # 13 unit/integration tests, no network
+npm test                                  # 14 unit/integration tests, no network
 node eval/run.mjs --mode replay           # offline regression run on the 200-reference set
 node eval/run.mjs --mode live            # the published numbers (real APIs)
 node eval/run.mjs --mode live --extractor llm   # same, with Claude extraction
+node eval/run-llm.mjs                     # tier 4: references written by language models (real APIs)
 ```
 
 The evaluation set (200 references: 100 real, 40 real with one injected error, 60 fabricated in two difficulty tiers) and how it was built are described in [`dataset/README.md`](dataset/README.md).

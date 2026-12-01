@@ -78,6 +78,27 @@ export function titleSim(a, b) {
   return s;
 }
 
+/**
+ * British/American spelling key for one normalised string: "sulphonamide" = "sulfonamide",
+ * "behaviour" = "behavior", "organisation" = "organization", "centre" = "center", "analyse" = "analyze".
+ * Applied to both sides, so a collision only ever makes two spellings of one word compare equal.
+ */
+export function spellKey(s) {
+  return norm(s)
+    .split(' ')
+    .map((w) =>
+      w
+        .replace(/ph(?=o|a|i|u)/g, (m, i) => (/sul$/.test(w.slice(0, i)) ? 'f' : m))
+        .replace(/(?<=\w{3})our(?=s?$|ed$|ing$|ite|able|ful)/, 'or')
+        .replace(/(?<=\w{3})is(?=e[sd]?$|ing$|ation)/, 'iz')
+        .replace(/(?<=\w{2})ys(?=e[sd]?$|ing$)/, 'yz')
+        .replace(/(?<=\w{3})tre(?=s?$)/, 'ter')
+        .replace(/(?<=\w)ae(?=m|t|d|s)/, 'e')
+        .replace(/^oe(?=s|d)/, 'e'),
+    )
+    .join(' ');
+}
+
 /** Words that appear in `a` but not in `b` (for "title word changed" explanations). */
 export function wordDiff(a, b) {
   const B = new Set(tokens(b, { dropStop: false }));

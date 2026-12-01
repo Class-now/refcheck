@@ -36,7 +36,7 @@ A fixed plan, not a free-form agent loop — cheaper, reproducible, and every st
    - Not in Crossref → ask the doi.org handle API, which answers for every registration agency (DataCite, JaLC, mEDRA…). "Not registered anywhere" is reported as such.
 2. **Cited arXiv id** → arXiv API.
 3. **Bibliographic search** → Crossref `query.bibliographic` with title + first author + year. The cited venue is deliberately left out of the query: it may be the error.
-4. **Fallbacks** for what Crossref covers poorly → Semantic Scholar (CS venues, preprints), arXiv title search, Open Library for books.
+4. **Fallbacks** for what Crossref covers poorly → Semantic Scholar (CS venues, preprints), arXiv title search, Open Library for books. A cited book is not settled by a journal record that shares its title (a review of the book has the same title); Open Library is asked first, and a catalogue title without the subtitle counts as the same title.
 5. **Nothing matched** → `not_found`, unless any source was unavailable → `unverifiable`.
 
 ## 3. Judging: identity first, then fields (`src/match.js`)
@@ -44,7 +44,7 @@ A fixed plan, not a free-form agent loop — cheaper, reproducible, and every st
 Two separate questions:
 
 - **identity(citation, record)** — is this record the work being cited? Weighted title similarity (0.65), first-author presence (0.15), year (0.1), venue (0.1); a matching DOI with an agreeing title short-circuits. Accept at ≥ 0.78.
-- **compare(citation, record)** — given it is, which cited fields are wrong? Title (word-level diff; stop-word-only differences are *minor*), first author (spelling distance, or "this person is not an author"; citing a co-author first is *minor*), year (against every date Crossref holds: issued, print, online), venue (abbreviation-aware, flags only clear conflicts), DOI, volume.
+- **compare(citation, record)** — given it is, which cited fields are wrong? Title (word-level diff; stop-word-only differences are *minor*; British/American spellings such as sulphonamide/sulfonamide are the same title), first author (spelling distance, or "this person is not an author"; citing a co-author first is *minor*), co-authors (a cited name that is nowhere in the record's full author list — Crossref and arXiv only), year (against every date Crossref holds: issued, print, online), venue (abbreviation-aware, flags only clear conflicts), DOI, volume.
 
 Keeping these apart is what stops a real paper with a misspelt author from being called "fabricated": the paper is identified by title, year and venue, and the author is reported as a citation error.
 

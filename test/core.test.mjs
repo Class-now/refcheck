@@ -169,3 +169,17 @@ test('extractor: uses structured output and falls back to the parser when the AP
   assert.equal(out[1].extractor, 'regex');
   assert.equal(out[1].title, TRUTH.title);
 });
+
+test('tier 4 fixes: co-authors, spelling variants, article numbers, edition statements', () => {
+  const work = fromCrossref(toCrossrefMessage(TRUTH));
+  const base = parseReference(CITE);
+  const f = (patch) => compare({ ...base, ...patch }, work).map((i) => `${i.field}:${i.severity}`);
+  // A co-author who is not on the paper (an LLM swapped "Schulz" for "Simmons").
+  assert.deepEqual(f({ authors: [{ family: 'Klotz' }, { family: 'Simmons' }, { family: 'Schulz' }] }), ['authors:major']);
+  // British vs American spelling of one word is the same title.
+  const uk = fromCrossref(toCrossrefMessage({ ...TRUTH, title: 'Sulphonamide resistance genes persist in sediments at aquaculture farms' }));
+  assert.deepEqual(compare({ ...base, title: 'Sulfonamide resistance genes persist in sediments at aquaculture farms' }, uk).filter((i) => i.field === 'title'), []);
+  // MLA "article 1870" is not a year; "(2nd ed.)" is not part of a book title.
+  assert.equal(parseReference('Reverter, Miriam, et al. "Aquaculture at the Crossroads of Global Warming and Antimicrobial Resistance." Nature Communications, vol. 11, 2020, article 1870.').year, 2020);
+  assert.equal(parseReference('Krashen, S. D. (2004). The power of reading: Insights from the research (2nd ed.). Libraries Unlimited.').title, 'The power of reading: Insights from the research');
+});

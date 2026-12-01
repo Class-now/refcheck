@@ -48,6 +48,8 @@ function cleanTitle(t) {
   return t
     .replace(/^["“'‘\s]+|["”'’\s]+$/g, '')
     .replace(/[.,]+$/, '')
+    // Edition statements are not part of a book's title: "The power of reading (2nd ed.)".
+    .replace(/\s*\((?:\d+(?:st|nd|rd|th)|rev(?:ised)?\.?|new)\s+ed(?:ition|\.)?\)$/i, '')
     .trim();
 }
 
@@ -130,7 +132,9 @@ export function parseReference(raw) {
   if (!r.year) {
     // Last plausible year outside the DOI (DOIs often contain years).
     // Page ranges ("pp. 1606-1615") and volume/issue numbers look like years: drop them first.
-    const yearText = noLinks.replace(/\bpp?\.\s*[\w-]+(?:\s*[-–]\s*[\w-]+)?/gi, ' ').replace(/\b\d+\s*[-–]\s*\d+\b/g, ' ').replace(/\b(?:vol|no)\.\s*\w+/gi, ' ');
+    const yearText = noLinks.replace(/\bpp?\.\s*[\w-]+(?:\s*[-–]\s*[\w-]+)?/gi, ' ').replace(/\b\d+\s*[-–]\s*\d+\b/g, ' ').replace(/\b(?:vol|no)\.\s*\w+/gi, ' ')
+      // Article numbers ("article 1870", "Art. no. 2019") look like years too.
+      .replace(/\b(?:article|art\.)(?:\s*no\.)?\s*[\w-]+/gi, ' ');
     const ys = [...yearText.matchAll(YEAR_RE)].map((m) => Number(m[1])).filter((y) => y <= new Date().getUTCFullYear() + 1);
     if (ys.length) r.year = ys[ys.length - 1];
   }

@@ -20,8 +20,10 @@ async function cached(ctx, key, fn) {
 }
 
 function looksLikeBook(rec) {
-  return Boolean(rec.isbn) || (!rec.volume && !rec.issue && !rec.doi && /\b(press|publisher|verlag|books?|edition|ed\.)\b/i.test(rec.raw || ''));
+  return Boolean(rec.isbn) || (!rec.volume && !rec.issue && !rec.doi && /\b(?:press|publishers?|verlag|books?|edition|libraries unlimited|routledge|wiley|springer|elsevier|sage)\b|\bed\.(?=\W|$)/i.test(rec.raw || ''));
 }
+
+const BOOK_TYPES = new Set(['book', 'monograph', 'edited-book', 'reference-book', 'book-set', 'book-series']);
 
 /**
  * Verify one parsed reference.
@@ -100,7 +102,10 @@ export async function checkReference(rec, ctx) {
   const cr = await step('crossref.search', biblio, () => crossrefSearch(ctx, { bibliographic: biblio }, 5));
   if (cr) pool.push(...cr);
   let top = best(rec, pool);
-  if (top && top.score >= ACCEPT) return finalize(top.work, top.score, 'search');
+  // A cited book is not settled by a journal record that shares its title (book reviews are titled
+  // after the book they review): ask Open Library first and let the best of both win.
+  const book = looksLikeBook(rec);
+  if (top && top.score >= ACCEPT && !(book && !BOOK_TYPES.has(top.work.type))) return finalize(top.work, top.score, 'search');
 
   // 4. Fallbacks for what Crossref covers poorly: preprints, CS venues, books.
   if (/arxiv/i.test(rec.venue || rec.raw || '') || !cr?.length || (top && top.score >= 0.5)) {
@@ -120,7 +125,7 @@ export async function checkReference(rec, ctx) {
       }
     }
   }
-  if (looksLikeBook(rec)) {
+  if (book) {
     const ol = await step('openlibrary.search', rec.isbn || rec.title, () => openLibrarySearch(ctx, { title: rec.title, author: first, isbn: rec.isbn }));
     if (ol) pool.push(...ol);
   }

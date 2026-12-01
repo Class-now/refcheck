@@ -4,14 +4,14 @@
 {"id":"R004","label":"real_error","verdict":"mismatch","issues":[{"field":"year","severity":"major","cited":2018,"found":"2017","note":"record years: 2017"}],"notes":[],"matched":"10.1109/devic.2017.8074032","confidence":1}
 {"id":"R005","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.3989/gya.2001.v52.i1.395","confidence":1}
 {"id":"R006","label":"real_error","verdict":"mismatch","issues":[{"field":"venue","severity":"major","cited":"Can Tho University Journal of Science","found":"2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)","note":"similarity 0.19"}],"notes":[],"matched":"10.1109/cvprw.2019.00296","confidence":1}
-{"id":"R007","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.454}
+{"id":"R007","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.454}
 {"id":"R008","label":"real_error","verdict":"mismatch","issues":[{"field":"year","severity":"major","cited":2024,"found":"2023","note":"record years: 2023"}],"notes":[],"matched":"10.1063/5.0172684","confidence":0.96}
 {"id":"R009","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1182/blood.v110.11.497.497","confidence":1}
 {"id":"R010","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1145/3641554.3701807","confidence":1}
 {"id":"R011","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1067/mje.2002.118526","confidence":1}
 {"id":"R012","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1002/2017wr021253","confidence":1}
 {"id":"R013","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.17816/vto201724211-16","confidence":1}
-{"id":"R014","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.454}
+{"id":"R014","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.454}
 {"id":"R015","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1109/codit66093.2025.11321352","confidence":1}
 {"id":"R016","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.56956/jai.v4i2.653","confidence":1}
 {"id":"R017","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.5007/1518-2924.2025.e103500","confidence":0.925}
@@ -32,7 +32,7 @@
 {"id":"R032","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1016/s0002-9394(14)70585-9","confidence":1}
 {"id":"R033","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.55}
 {"id":"R034","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1111/j.1151-2916.1998.tb02696.x","confidence":1}
-{"id":"R035","label":"fabricated","verdict":"unverifiable","issues":[],"notes":["Could not reach: s2, arxiv."],"confidence":0}
+{"id":"R035","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.451}
 {"id":"R036","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1145/3453688.3461518","confidence":1}
 {"id":"R037","label":"real_error","verdict":"mismatch","issues":[{"field":"year","severity":"major","cited":2026,"found":"2024","note":"record years: 2024"}],"notes":[],"matched":"10.29173/ikc4130","confidence":0.9}
 {"id":"R038","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.342}
@@ -52,8 +52,8 @@
 {"id":"R052","label":"real_error","verdict":"mismatch","issues":[{"field":"venue","severity":"major","cited":"Inventiones Mathematicae","found":"Economics ecology socium","note":"similarity 0.13"}],"notes":[],"matched":"10.31520/2616-7107/2019.3.2-1","confidence":1}
 {"id":"R053","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.582}
 {"id":"R054","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.4000/dse.3096","confidence":1}
-{"id":"R055","label":"real_exact","verdict":"verified","issues":[{"field":"author","severity":"minor","cited":"Evensen","found":"Utah Valley University","note":"cited first author is author #2 in the record"}],"notes":[],"matched":"10.1130/abs/2016am-284271","confidence":1}
-{"id":"R056","label":"real_exact","verdict":"verified","issues":[{"field":"author","severity":"minor","cited":"Prykhodkina","found":"Ukrainian Hydrometeorological Institute","note":"cited first author is author #2 in the record"}],"notes":[],"matched":"10.15407/icys-mhem.2023.014","confidence":1}
+{"id":"R055","label":"real_exact","verdict":"verified","issues":[{"field":"author","severity":"minor","cited":"Evensen","found":"Utah Valley University","note":"cited first author is author #2 in the record"}],"notes":[],"matched":"10.1130/abs/2016am-284271","confidence":0.94}
+{"id":"R056","label":"real_exact","verdict":"verified","issues":[{"field":"author","severity":"minor","cited":"Prykhodkina","found":"Ukrainian Hydrometeorological Institute","note":"cited first author is author #2 in the record"}],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"matched":"10.15407/icys-mhem.2023.014","confidence":0.94}
 {"id":"R057","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1109/tencon.2016.7848375","confidence":1}
 {"id":"R058","label":"real_error","verdict":"mismatch","issues":[{"field":"venue","severity":"major","cited":"Journal of Policy Analysis and Management","found":"AIP Conference Proceedings","note":"similarity 0.34"}],"notes":[],"matched":"10.1063/5.0026519","confidence":1}
 {"id":"R059","label":"real_error","verdict":"mismatch","issues":[{"field":"year","severity":"major","cited":2000,"found":"1998","note":"record years: 1998"}],"notes":[],"matched":"10.1016/s0039-6028(98)00303-3","confidence":1}
@@ -63,7 +63,7 @@
 {"id":"R063","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.569}
 {"id":"R064","label":"real_exact","verdict":"verified","issues":[{"field":"title","severity":"minor","cited":"Virtualization of Digital Electronics Devices using Arduino for STEM Electronic & Mobile Learning","found":"Virtualization of Digital Electronics Devices using Arduino for STEM Electronic &amp; Mobile Learning","note":"missing: and"}],"notes":[],"matched":"10.1109/slae54202.2021.9788083","confidence":1}
 {"id":"R065","label":"real_error","verdict":"mismatch","issues":[{"field":"title","severity":"major","cited":"for operational use of airborne polarimetric SAR for disaster response and management","found":"Prospects for operational use of airborne polarimetric SAR for disaster response and management","note":"missing: prospects"}],"notes":[],"matched":"10.1109/igarss.2012.6351626","confidence":0.962}
-{"id":"R066","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.419}
+{"id":"R066","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.419}
 {"id":"R067","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.597}
 {"id":"R068","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.557}
 {"id":"R069","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1051/0004-6361/202554332","confidence":1}
@@ -88,13 +88,13 @@
 {"id":"R088","label":"real_error","verdict":"verified","issues":[{"field":"title","severity":"minor","cited":"Generalist Palliative Care the California Safety Net: A Structured Assessment to Design Interventions for a Range of Care Settings","found":"Generalist Palliative Care in the California Safety Net: A Structured Assessment to Design Interventions for a Range of Care Settings","note":"missing: in"}],"notes":[],"matched":"10.1177/1049909120915461","confidence":1}
 {"id":"R089","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.54373/imeij.v5i4.1614","confidence":1}
 {"id":"R090","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.572}
-{"id":"R091","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.493}
+{"id":"R091","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.493}
 {"id":"R092","label":"real_error","verdict":"mismatch","issues":[{"field":"year","severity":"major","cited":1992,"found":"1990/2022","note":"record years: 1990, 2022"}],"notes":[],"matched":"10.1017/s0305862x00014321","confidence":0.9}
 {"id":"R093","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.2991/icei-17.2018.26","confidence":1}
 {"id":"R094","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.6}
 {"id":"R095","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.57}
 {"id":"R096","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a2855","confidence":0.994}
-{"id":"R097","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.407}
+{"id":"R097","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.407}
 {"id":"R098","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1109/infocom59046.2026.11571418","confidence":1}
 {"id":"R099","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.611}
 {"id":"R100","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1023/a:1017903724176","confidence":1}
@@ -108,7 +108,7 @@
 {"id":"R108","label":"real_error","verdict":"mismatch","issues":[{"field":"venue","severity":"major","cited":"Proceedings of the National Academy of Sciences","found":"Advances in Atmospheric Sciences","note":"similarity 0.34"}],"notes":[],"matched":"10.1007/s00376-026-6136-z","confidence":0.934}
 {"id":"R109","label":"real_error","verdict":"mismatch","issues":[{"field":"author","severity":"major","cited":"OHHARA","found":"OHARA","note":"spelling differs (1 edit)"}],"notes":[],"matched":"10.3164/jcbn.17.171","confidence":1}
 {"id":"R110","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1103/physrevb.64.212501","confidence":1}
-{"id":"R111","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.464}
+{"id":"R111","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.464}
 {"id":"R112","label":"real_error","verdict":"mismatch","issues":[{"field":"author","severity":"major","cited":"Hooriuchi","found":"Horiuchi","note":"spelling differs (1 edit)"}],"notes":[],"matched":"10.1002/ecja.10129","confidence":0.85}
 {"id":"R113","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1136/flgastro-2025-103426","confidence":1}
 {"id":"R114","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.33064/47lm20213162","confidence":1}
@@ -193,7 +193,7 @@
 {"id":"R193","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.15405/epsbs.2021.05.02.97","confidence":1}
 {"id":"R194","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.409}
 {"id":"R195","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.608}
-{"id":"R196","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.461}
+{"id":"R196","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.521}
 {"id":"R197","label":"real_error","verdict":"mismatch","issues":[{"field":"year","severity":"major","cited":2026,"found":"2024","note":"record years: 2024"}],"notes":[],"matched":"10.1109/icacite60783.2024.10616592","confidence":0.9}
 {"id":"R198","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.508}
 {"id":"R199","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1177/0308518x19873673","confidence":1}

@@ -4,13 +4,20 @@
 //   compare(rec, work)   — "given that it is, which cited fields are wrong?"
 // Mixing them is what makes naive checkers call a real paper with a typo'd author "fabricated".
 
-import { titleSim, familyKey, lev, normDoi, venueSim, wordDiff, norm, tokens } from './text.js';
+import { titleSim, familyKey, lev, normDoi, venueSim, wordDiff, norm, tokens, spellKey } from './text.js';
 
 const GENERIC_VENUE = new Set(['journal', 'proceedings', 'proceeding', 'international', 'conference', 'national', 'annual', 'meeting', 'symposium', 'workshop', 'society', 'sciences', 'science', 'research', 'review', 'reviews', 'letters', 'transactions', 'advances', 'studies', 'ieee', 'acm', 'american', 'european', 'applied', 'engineering', 'technology', 'university', 'bulletin', 'reports', 'section', 'part', 'series', 'academy']);
 const ARTICLES = new Set(['a', 'an', 'the', 'of', 'and', 'in', 'on', 'for', 'to', 'with', 'by', 'at', 'from']);
 
+// Book catalogues often hold the main title only: "The power of reading" for
+// "The power of reading: Insights from the research".
+const mainTitle = (t) => String(t || '').split(/:\s/)[0];
+const bookMainMatch = (rec, work) =>
+  work.source === 'openlibrary' && mainTitle(rec.title) !== rec.title && [work.title, ...(work.altTitles || [])].some((t) => norm(t) === norm(mainTitle(rec.title)));
+
 function bestTitleSim(rec, work) {
-  return Math.max(titleSim(rec.title, work.title), ...(work.altTitles || []).map((t) => titleSim(rec.title, t)));
+  const s = Math.max(titleSim(rec.title, work.title), ...(work.altTitles || []).map((t) => titleSim(rec.title, t)));
+  return bookMainMatch(rec, work) ? Math.max(s, 0.95) : s;
 }
 
 function familyMatch(a, b) {
@@ -30,7 +37,9 @@ export function identity(rec, work) {
   }
   const t = rec.title ? bestTitleSim(rec, work) : 0;
   const first = rec.authors?.[0]?.family;
-  const fa = first && work.authors?.length ? (work.authors.some((a) => familyMatch(first, a.family)) ? 1 : 0) : 0.5;
+  // Cited first author = the record's first author is stronger evidence than "is one of the authors"
+  // (a book review lists the book's author after the reviewer).
+  const fa = first && work.authors?.length ? (familyMatch(first, work.authors[0].family) ? 1 : work.authors.some((a) => familyMatch(first, a.family)) ? 0.6 : 0) : 0.5;
   const yr = rec.year && work.years?.length ? (work.years.includes(rec.year) ? 1 : work.years.some((y) => Math.abs(y - rec.year) <= 1) ? 0.6 : 0) : 0.5;
   const vs = venueSim(rec.venue, work.venue);
   const vn = vs == null ? 0.5 : vs;
@@ -51,9 +60,9 @@ export function compare(rec, work) {
     const same = [work.title, ...(work.altTitles || [])].some((t) => {
       const f = norm(t);
       // Spacing-only differences (markup removed without a space: "of<i>Saccharomyces</i>" → "ofSaccharomyces") are not errors.
-      return f === cited || f.replace(/ /g, '') === cited.replace(/ /g, '') || (Math.min(f.length, cited.length) >= 25 && (f.startsWith(cited + ' ') || cited.startsWith(f + ' ')));
+      return f === cited || f.replace(/ /g, '') === cited.replace(/ /g, '') || spellKey(f) === spellKey(cited) || (Math.min(f.length, cited.length) >= 25 && (f.startsWith(cited + ' ') || cited.startsWith(f + ' ')));
     });
-    if (!same) {
+    if (!same && !bookMainMatch(rec, work)) {
       const missing = wordDiff(work.title, rec.title);
       const added = wordDiff(rec.title, work.title);
       const content = [...missing, ...added].filter((w) => !ARTICLES.has(w));
@@ -84,6 +93,18 @@ export function compare(rec, work) {
           note: d <= 3 ? `spelling differs (${d} edit${d > 1 ? 's' : ''})` : 'cited first author is not an author of this work',
         });
       }
+    }
+  }
+
+  // Co-authors: a cited name that appears nowhere in the record's author list. Only against registries
+  // that carry the full list (Crossref, arXiv), and only for names the parser read as surnames.
+  if (rec.authors?.length > 1 && work.authors?.length > 1 && (work.source === 'crossref' || work.source === 'arxiv')) {
+    const strangers = rec.authors
+      .slice(1)
+      .map((a) => a.family)
+      .filter((f) => f && familyKey(f).length >= 2 && !/^(et|al|others)$/i.test(f) && !work.authors.some((a) => familyMatch(f, a.family) || familyMatch(f, a.given || '')));
+    if (strangers.length) {
+      issues.push({ field: 'authors', severity: 'major', cited: strangers.join(', '), found: work.authors.map((a) => a.family).join(', '), note: `not an author of this work: ${strangers.join(', ')}` });
     }
   }
 
