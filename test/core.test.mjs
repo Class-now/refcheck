@@ -104,6 +104,14 @@ test('pipeline: verified, wrong DOI, fabricated, and outage are four different v
   assert.equal(down.verdict, 'unverifiable');
 });
 
+test('venue: one word shared with an event name is not agreement; a venue swallowed by the parser is', () => {
+  const work = { title: 'On exponential ergodicity', authors: [{ family: 'Czapla' }], years: [2020], venues: ['AIP Conference Proceedings', 'International Conference of Numerical Analysis and Applied Mathematics'], source: 'crossref' };
+  const wrong = compare({ title: 'On exponential ergodicity', authors: [{ family: 'Czapla' }], year: 2020, venue: 'Journal of Policy Analysis and Management' }, work);
+  assert.deepEqual(wrong.map((i) => i.field), ['venue']);
+  const swallowed = compare({ title: 'On exponential ergodicity', authors: [{ family: 'Czapla' }], year: 2020, venue: 'Part 4. Something. AIP Conference Proceedings' }, work);
+  assert.deepEqual(swallowed, []);
+});
+
 test('pipeline: a Semantic Scholar outage is covered by arXiv; an unregistered DOI is a finding on its own', async () => {
   const corpus = [toCrossrefMessage(TRUTH)];
   const noDoi = 'Hsu, C. Y., & Yang, M. T. (2023). Lithium-ion batteries and fast charging degradation: New evidence from a randomized controlled trial. Journal of Communication, 17(7), 178-190.';

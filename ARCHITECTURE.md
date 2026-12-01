@@ -63,7 +63,9 @@ Each upstream has its own limiter, shared by every request the Worker isolate se
 | doi.org handles | 5/s | 2 | |
 | Open Library | 2/s | 2 | |
 
-- 429 and 5xx are retried twice, honouring `Retry-After`; the back-off is applied to the whole source, not just the failing call.
+- Without a Crossref contact address the limiters use Crossref's public pool instead (DOI 4/s, search 0.9/s, one request in flight each) — the hosted demo runs this way.
+- 429 and 5xx are retried (twice by default, four times with a longer first wait for Semantic Scholar's shared anonymous pool), honouring `Retry-After`; the back-off is applied to the whole source, not just the failing call.
+- When Semantic Scholar is unavailable, arXiv search stands in for it; only if both fail does the fallback count as unavailable. A cited DOI that no registration agency knows, with a Crossref search that answered and matched nothing, is reported as *Not found* even then.
 - After 5 consecutive failures a source's circuit opens for 60 s and calls fail fast.
 - A source that could not be reached makes the verdict `unverifiable`. An outage is never evidence that a paper does not exist — the evaluation reports the unverifiable rate separately.
 - Lookups are cached in the Workers Cache API for 24 h (keyed by tool + input).

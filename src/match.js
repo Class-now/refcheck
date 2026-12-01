@@ -95,7 +95,14 @@ export function compare(rec, work) {
     const s = Math.max(...work.venues.map((v) => venueSim(rec.venue, v) ?? 0));
     // Proceedings titles vary wildly ("Proc. of …", event name vs. book title): only flag clear conflicts.
     const distinctive = (v) => tokens(v).filter((w) => w.length > 3 && !GENERIC_VENUE.has(w));
-    const sharesWord = distinctive(rec.venue).some((w) => work.venues.some((v) => distinctive(v).includes(w)));
+    // One shared word is not enough: an event name like "Conference on Numerical Analysis" shares
+    // "analysis" with "Journal of Policy Analysis and Management". Require half the cited distinctive words.
+    const cited = [...new Set(distinctive(rec.venue))];
+    const shared = cited.filter((w) => work.venues.some((v) => distinctive(v).includes(w)));
+    // A record venue contained whole in the cited one ("… ChemInform" vs "ChemInform") is the parser
+    // taking too much, not a wrong venue.
+    const contains = work.venues.some((v) => { const n = norm(v); return n.length >= 4 && ` ${norm(rec.venue)} `.includes(` ${n} `); });
+    const sharesWord = contains || (cited.length ? shared.length * 2 >= cited.length : false);
     if (s < 0.5 && !sharesWord) issues.push({ field: 'venue', severity: 'major', cited: rec.venue, found: work.venues[0], note: `similarity ${s.toFixed(2)}` });
   }
 

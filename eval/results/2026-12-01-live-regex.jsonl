@@ -4,7 +4,7 @@
 {"id":"R004","label":"real_error","verdict":"mismatch","issues":[{"field":"year","severity":"major","cited":2018,"found":"2017","note":"record years: 2017"}],"notes":[],"matched":"10.1109/devic.2017.8074032","confidence":1}
 {"id":"R005","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.3989/gya.2001.v52.i1.395","confidence":1}
 {"id":"R006","label":"real_error","verdict":"mismatch","issues":[{"field":"venue","severity":"major","cited":"Can Tho University Journal of Science","found":"2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)","note":"similarity 0.19"}],"notes":[],"matched":"10.1109/cvprw.2019.00296","confidence":1}
-{"id":"R007","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.454}
+{"id":"R007","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.454}
 {"id":"R008","label":"real_error","verdict":"mismatch","issues":[{"field":"year","severity":"major","cited":2024,"found":"2023","note":"record years: 2023"}],"notes":[],"matched":"10.1063/5.0172684","confidence":0.96}
 {"id":"R009","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1182/blood.v110.11.497.497","confidence":1}
 {"id":"R010","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1145/3641554.3701807","confidence":1}
@@ -24,13 +24,13 @@
 {"id":"R024","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.23919/cisti.2019.8760756","confidence":1}
 {"id":"R025","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.14393/cdhis.v36n2.2023.69931","confidence":1}
 {"id":"R026","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.533}
-{"id":"R027","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.44}
+{"id":"R027","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.44}
 {"id":"R028","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.59}
 {"id":"R029","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1007/bf02088119","confidence":1}
 {"id":"R030","label":"real_exact","verdict":"verified","issues":[{"field":"author","severity":"minor","cited":"Voroshilova","found":"Siberian Federal University, Russia","note":"cited first author is author #2 in the record"}],"notes":[],"matched":"10.47813/dnit-iii.2024.11.002","confidence":1}
-{"id":"R031","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.601}
+{"id":"R031","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.601}
 {"id":"R032","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1016/s0002-9394(14)70585-9","confidence":1}
-{"id":"R033","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.55}
+{"id":"R033","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.55}
 {"id":"R034","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1111/j.1151-2916.1998.tb02696.x","confidence":1}
 {"id":"R035","label":"fabricated","verdict":"unverifiable","issues":[],"notes":["Could not reach: s2, arxiv."],"confidence":0}
 {"id":"R036","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1145/3453688.3461518","confidence":1}
@@ -55,52 +55,52 @@
 {"id":"R055","label":"real_exact","verdict":"verified","issues":[{"field":"author","severity":"minor","cited":"Evensen","found":"Utah Valley University","note":"cited first author is author #2 in the record"}],"notes":[],"matched":"10.1130/abs/2016am-284271","confidence":1}
 {"id":"R056","label":"real_exact","verdict":"verified","issues":[{"field":"author","severity":"minor","cited":"Prykhodkina","found":"Ukrainian Hydrometeorological Institute","note":"cited first author is author #2 in the record"}],"notes":[],"matched":"10.15407/icys-mhem.2023.014","confidence":1}
 {"id":"R057","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1109/tencon.2016.7848375","confidence":1}
-{"id":"R058","label":"real_error","verdict":"verified","issues":[],"notes":[],"matched":"10.1063/5.0026519","confidence":1}
+{"id":"R058","label":"real_error","verdict":"mismatch","issues":[{"field":"venue","severity":"major","cited":"Journal of Policy Analysis and Management","found":"AIP Conference Proceedings","note":"similarity 0.34"}],"notes":[],"matched":"10.1063/5.0026519","confidence":1}
 {"id":"R059","label":"real_error","verdict":"mismatch","issues":[{"field":"year","severity":"major","cited":2000,"found":"1998","note":"record years: 1998"}],"notes":[],"matched":"10.1016/s0039-6028(98)00303-3","confidence":1}
 {"id":"R060","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1089/omi.2015.0040","confidence":1}
 {"id":"R061","label":"real_error","verdict":"mismatch","issues":[{"field":"author","severity":"major","cited":"Puutri","found":"Putri","note":"spelling differs (1 edit)"}],"notes":[],"matched":"10.32509/pustakom.v7i2.3916","confidence":0.85}
 {"id":"R062","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1097/00002371-200411000-00101","confidence":1}
-{"id":"R063","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.569}
+{"id":"R063","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.569}
 {"id":"R064","label":"real_exact","verdict":"verified","issues":[{"field":"title","severity":"minor","cited":"Virtualization of Digital Electronics Devices using Arduino for STEM Electronic & Mobile Learning","found":"Virtualization of Digital Electronics Devices using Arduino for STEM Electronic &amp; Mobile Learning","note":"missing: and"}],"notes":[],"matched":"10.1109/slae54202.2021.9788083","confidence":1}
 {"id":"R065","label":"real_error","verdict":"mismatch","issues":[{"field":"title","severity":"major","cited":"for operational use of airborne polarimetric SAR for disaster response and management","found":"Prospects for operational use of airborne polarimetric SAR for disaster response and management","note":"missing: prospects"}],"notes":[],"matched":"10.1109/igarss.2012.6351626","confidence":0.962}
 {"id":"R066","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.419}
 {"id":"R067","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.597}
-{"id":"R068","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.557}
+{"id":"R068","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.557}
 {"id":"R069","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1051/0004-6361/202554332","confidence":1}
 {"id":"R070","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.533}
 {"id":"R071","label":"real_error","verdict":"mismatch","issues":[{"field":"title","severity":"major","cited":"impact of Acupuncture on Gait in Parkinson—s Disease: A Case Report","found":"Effect of Acupuncture on Gait in Parkinson—s Disease: A Case Report","note":"missing: effect; not in record: impact"}],"notes":[],"matched":"10.1136/acupmed-2015-010760","confidence":0.961}
-{"id":"R072","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.519}
+{"id":"R072","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.519}
 {"id":"R073","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.46}
-{"id":"R074","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.517}
+{"id":"R074","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.517}
 {"id":"R075","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1109/pdgc.2014.7030739","confidence":1}
 {"id":"R076","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.12968/bjom.2000.8.2.8187","confidence":1}
-{"id":"R077","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.515}
-{"id":"R078","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Semantic Scholar was unavailable; arXiv was searched in its place.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.488}
-{"id":"R079","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.608}
+{"id":"R077","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.515}
+{"id":"R078","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.488}
+{"id":"R079","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.608}
 {"id":"R080","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.533}
 {"id":"R081","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1183/13993003.congress-2024.pa3274","confidence":1}
-{"id":"R082","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.544}
+{"id":"R082","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.544}
 {"id":"R083","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1055/s-0037-1602347","confidence":1}
-{"id":"R084","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.599}
+{"id":"R084","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.599}
 {"id":"R085","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1109/mmet.2012.6331169","confidence":1}
 {"id":"R086","label":"real_error","verdict":"mismatch","issues":[{"field":"author","severity":"major","cited":"Allkadi","found":"Alkadi","note":"spelling differs (1 edit)"}],"notes":[],"matched":"10.1109/inmic65900.2025.11348580","confidence":1}
 {"id":"R087","label":"real_error","verdict":"mismatch","issues":[{"field":"author","severity":"major","cited":"Krośincka","found":"Krośnicka","note":"spelling differs (2 edits)"}],"notes":[],"matched":"10.1051/shsconf/20185801016","confidence":0.85}
 {"id":"R088","label":"real_error","verdict":"verified","issues":[{"field":"title","severity":"minor","cited":"Generalist Palliative Care the California Safety Net: A Structured Assessment to Design Interventions for a Range of Care Settings","found":"Generalist Palliative Care in the California Safety Net: A Structured Assessment to Design Interventions for a Range of Care Settings","note":"missing: in"}],"notes":[],"matched":"10.1177/1049909120915461","confidence":1}
 {"id":"R089","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.54373/imeij.v5i4.1614","confidence":1}
 {"id":"R090","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.572}
-{"id":"R091","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.495}
+{"id":"R091","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.493}
 {"id":"R092","label":"real_error","verdict":"mismatch","issues":[{"field":"year","severity":"major","cited":1992,"found":"1990/2022","note":"record years: 1990, 2022"}],"notes":[],"matched":"10.1017/s0305862x00014321","confidence":0.9}
 {"id":"R093","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.2991/icei-17.2018.26","confidence":1}
-{"id":"R094","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.6}
+{"id":"R094","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.6}
 {"id":"R095","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.57}
 {"id":"R096","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a2855","confidence":0.994}
-{"id":"R097","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.407}
+{"id":"R097","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.407}
 {"id":"R098","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1109/infocom59046.2026.11571418","confidence":1}
-{"id":"R099","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.611}
+{"id":"R099","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.611}
 {"id":"R100","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1023/a:1017903724176","confidence":1}
 {"id":"R101","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1109/icsgsc59580.2023.10319144","confidence":1}
 {"id":"R102","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.355}
-{"id":"R103","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.625}
+{"id":"R103","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.625}
 {"id":"R104","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.545}
 {"id":"R105","label":"real_error","verdict":"mismatch","issues":[{"field":"doi","severity":"major","cited":"10.1109/safeprocess67117.2075.11267844","found":"10.1109/safeprocess67117.2025.11267844","note":"cited DOI belongs to no work or a different work"}],"notes":["The cited DOI is not registered with any DOI agency."],"matched":"10.1109/safeprocess67117.2025.11267844","confidence":1}
 {"id":"R106","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.5220/0008067800700081","confidence":1}
@@ -115,12 +115,12 @@
 {"id":"R115","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.3390/metabo10120477","confidence":1}
 {"id":"R116","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1109/icsitech49800.2020.9392070","confidence":1}
 {"id":"R117","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.3390/ijms26104523","confidence":1}
-{"id":"R118","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.587}
+{"id":"R118","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.587}
 {"id":"R119","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.28918/muwazah.v17i2.12241","confidence":1}
 {"id":"R120","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1071/rdv32n2ab60","confidence":1}
 {"id":"R121","label":"real_error","verdict":"mismatch","issues":[{"field":"doi","severity":"major","cited":"10.1080/00364827.1952.10413494","found":"10.1080/00364827.1992.10413494","note":"cited DOI belongs to no work or a different work"}],"notes":["The cited DOI is not registered with any DOI agency."],"matched":"10.1080/00364827.1992.10413494","confidence":0.996}
-{"id":"R122","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.617}
-{"id":"R123","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.56}
+{"id":"R122","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.617}
+{"id":"R123","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.56}
 {"id":"R124","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1016/s1569-9056(04)90202-3","confidence":1}
 {"id":"R125","label":"real_error","verdict":"mismatch","issues":[{"field":"title","severity":"major","cited":"ChemInform Abstract: Stereoselective Synthesis of Alcohols. Part 46. Synthesis of a Hydroxytrioxaadamantane(V), a framework for the Trioxaadamantane Moiety of Muamvatin (X)","found":"ChemInform Abstract: Stereoselective Synthesis of Alcohols. Part 46. Synthesis of a Hydroxytrioxaadamantane(V), a Model for the Trioxaadamantane Moiety of Muamvatin (X).","note":"missing: model; not in record: framework"}],"notes":[],"matched":"10.1002/chin.199450160","confidence":0.952}
 {"id":"R126","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1109/hri53351.2022.9889480","confidence":1}
@@ -136,9 +136,9 @@
 {"id":"R136","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1189/jlb.0504268","confidence":1}
 {"id":"R137","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1016/s0014-4835(03)00027-7","confidence":1}
 {"id":"R138","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.33206/mjss.648886","confidence":1}
-{"id":"R139","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.576}
+{"id":"R139","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.576}
 {"id":"R140","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.514}
-{"id":"R141","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.613}
+{"id":"R141","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.613}
 {"id":"R142","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1136/neurintsurg-2021-snis.8","confidence":1}
 {"id":"R143","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1177/0011000020922216","confidence":1}
 {"id":"R144","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1002/(sici)1097-0134(199603)24:3<292::aid-prot2>3.0.co;2-j","confidence":1}
@@ -156,15 +156,15 @@
 {"id":"R156","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1163/105369906779159616","confidence":1}
 {"id":"R157","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1111/j.1574-6968.1996.tb08607.x","confidence":0.985}
 {"id":"R158","label":"real_error","verdict":"mismatch","issues":[{"field":"title","severity":"major","cited":"The Secondary Prevention of Stroke; A Prospective investigation","found":"The Secondary Prevention of Stroke; A Prospective Study","note":"missing: study; not in record: investigation"}],"notes":[],"matched":"10.1093/ageing/21.suppl_2.p4-d","confidence":0.823}
-{"id":"R159","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.635}
+{"id":"R159","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.635}
 {"id":"R160","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1109/ascc.2017.8287323","confidence":1}
-{"id":"R161","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.549}
+{"id":"R161","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.549}
 {"id":"R162","label":"real_error","verdict":"mismatch","issues":[{"field":"venue","severity":"major","cited":"International Journal of Cancer","found":"Acta Crystallographica Section E Structure Reports Online","note":"similarity 0.26"}],"notes":[],"matched":"10.1107/s1600536812010902","confidence":0.895}
-{"id":"R163","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.525}
+{"id":"R163","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.525}
 {"id":"R164","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.31274/itaa.18503","confidence":1}
-{"id":"R165","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.587}
+{"id":"R165","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.587}
 {"id":"R166","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.486}
-{"id":"R167","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.55}
+{"id":"R167","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.55}
 {"id":"R168","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1177/15327086211037759","confidence":1}
 {"id":"R169","label":"real_error","verdict":"mismatch","issues":[{"field":"doi","severity":"major","cited":"10.1016/s0167-8760(98)90129-4","found":"10.1016/s0167-8760(98)90199-4","note":"cited DOI belongs to no work or a different work"}],"notes":["The cited DOI is not registered with any DOI agency."],"matched":"10.1016/s0167-8760(98)90199-4","confidence":1}
 {"id":"R170","label":"real_error","verdict":"mismatch","issues":[{"field":"venue","severity":"major","cited":"Digestive Diseases and Sciences","found":"Fórum Linguístico","note":"similarity 0.16"}],"notes":[],"matched":"10.5007/1984-8412.2020v17nespp4726","confidence":1}
@@ -180,7 +180,7 @@
 {"id":"R180","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.46}
 {"id":"R181","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1063/1.4872324","confidence":1}
 {"id":"R182","label":"real_error","verdict":"mismatch","issues":[{"field":"venue","severity":"major","cited":"19th Annual Meeting of the Asia Oceania Geosciences Society","found":"Progress in Particle and Nuclear Physics","note":"similarity 0.22"}],"notes":[],"matched":"10.1016/s0146-6410(00)00097-1","confidence":0.922}
-{"id":"R183","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency.","Not every fallback index answered (), but the cited DOI does not exist."],"confidence":0.533}
+{"id":"R183","label":"fabricated","verdict":"not_found","issues":[],"notes":["The cited DOI is not registered with any DOI agency."],"confidence":0.533}
 {"id":"R184","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1080/01411590290033822","confidence":1}
 {"id":"R185","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.644}
 {"id":"R186","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.1183/13993003.congress-2020.3214","confidence":1}
@@ -191,7 +191,7 @@
 {"id":"R191","label":"real_error","verdict":"mismatch","issues":[{"field":"year","severity":"major","cited":2015,"found":"2017","note":"record years: 2017"}],"notes":[],"matched":"10.5007/2175-795x.2016v34n3p840","confidence":0.9}
 {"id":"R192","label":"real_error","verdict":"mismatch","issues":[{"field":"author","severity":"major","cited":"Chheng","found":"Cheng","note":"spelling differs (1 edit)"}],"notes":[],"matched":"10.1155/2022/7067888","confidence":0.85}
 {"id":"R193","label":"real_exact","verdict":"verified","issues":[],"notes":[],"matched":"10.15405/epsbs.2021.05.02.97","confidence":1}
-{"id":"R194","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.409}
+{"id":"R194","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.409}
 {"id":"R195","label":"fabricated","verdict":"not_found","issues":[],"notes":[],"confidence":0.608}
 {"id":"R196","label":"fabricated","verdict":"not_found","issues":[],"notes":["Semantic Scholar was unavailable; arXiv was searched in its place."],"confidence":0.461}
 {"id":"R197","label":"real_error","verdict":"mismatch","issues":[{"field":"year","severity":"major","cited":2026,"found":"2024","note":"record years: 2024"}],"notes":[],"matched":"10.1109/icacite60783.2024.10616592","confidence":0.9}

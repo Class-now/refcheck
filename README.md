@@ -21,14 +21,14 @@ On the 200-reference evaluation set, run against the live services from a home c
 
 | | parser only | with Claude extraction |
 |---|---|---|
-| fabricated references reported **Not found** (n = 60) | **59 / 60** (98.3%) | 58 / 60 (96.7%) |
-| — `hard` tier / `chimera` tier | 96.7% / 100% | 93.3% / 100% |
+| fabricated references reported **Not found** (n = 60) | **59 / 60** (98.3%) | 55 / 60 (91.7%) |
+| — `hard` tier / `chimera` tier | 96.7% / 100% | 86.7% / 96.7% |
 | real references falsely flagged (n = 100) | **0 / 100** | **0 / 100** |
-| injected errors flagged on the right field (n = 40) | 38 / 40 (95%) | 38 / 40 (95%) |
-| could not check (upstream unavailable) | 1 | 2 |
+| injected errors flagged on the right field (n = 40) | 39 / 40 (97.5%) | 39 / 40 (97.5%) |
+| could not check (upstream unavailable) | 1 | 5 |
 | fabricated references reported as **Verified** | **0** | **0** |
 
-Every miss on fabricated references was "Could not check" (Semantic Scholar and arXiv both rate-limited at that moment), never "Verified". Raw per-reference results: [`eval/results/`](eval/results/). The evaluation set's citations are machine-formatted, which is why the parser alone does as well as the model here; the model earns its place on messy, hand-typed lists.
+Every miss on fabricated references was "Could not check" (Semantic Scholar and arXiv both rate-limited at that moment), never "Verified"; the two columns were run one after the other, so the difference between them is upstream availability, not extraction. Raw per-reference results: [`eval/results/`](eval/results/). The evaluation set's citations are machine-formatted, which is why the parser alone does as well as the model here; the model earns its place on messy, hand-typed lists.
 
 ## Try it
 
@@ -39,7 +39,7 @@ Every miss on fabricated references was "Could not check" (Semantic Scholar and 
 ## Tests and evaluation
 
 ```
-npm test                                  # 12 unit/integration tests, no network
+npm test                                  # 13 unit/integration tests, no network
 node eval/run.mjs --mode replay           # offline regression run on the 200-reference set
 node eval/run.mjs --mode live            # the published numbers (real APIs)
 node eval/run.mjs --mode live --extractor llm   # same, with Claude extraction
