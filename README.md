@@ -13,18 +13,35 @@ Language models write plausible references that do not exist, and students and r
 
 The language model only splits citations into fields, under a JSON schema, and any field it returns that is not literally in your text is thrown away. Every verdict is computed from bibliographic records. Details: [ARCHITECTURE.md](ARCHITECTURE.md).
 
+![RefCheck on the built-in sample: two verified, one cited with the wrong year, one fabricated](docs/demo.png)
+
+## Results (real APIs, 2026-12-01)
+
+On the 200-reference evaluation set, run against the live services from a home connection without a Crossref contact address (public pool):
+
+| | parser only | with Claude extraction |
+|---|---|---|
+| fabricated references reported **Not found** (n = 60) | **59 / 60** (98.3%) | 58 / 60 (96.7%) |
+| — `hard` tier / `chimera` tier | 96.7% / 100% | 93.3% / 100% |
+| real references falsely flagged (n = 100) | **0 / 100** | **0 / 100** |
+| injected errors flagged on the right field (n = 40) | 38 / 40 (95%) | 38 / 40 (95%) |
+| could not check (upstream unavailable) | 1 | 2 |
+| fabricated references reported as **Verified** | **0** | **0** |
+
+Every miss on fabricated references was "Could not check" (Semantic Scholar and arXiv both rate-limited at that moment), never "Verified". Raw per-reference results: [`eval/results/`](eval/results/). The evaluation set's citations are machine-formatted, which is why the parser alone does as well as the model here; the model earns its place on messy, hand-typed lists.
+
 ## Try it
 
-- Live demo: *(GitHub Pages URL)*
+- Live demo: https://class-now.github.io/refcheck/ (API: https://refcheck.shotaro-takakura.workers.dev)
 - Locally, offline: `npm install && node dev/serve.mjs --replay` → http://localhost:8787 (upstreams replaced by recorded eval records)
-- Locally, real APIs: `ANTHROPIC_API_KEY=… REFCHECK_MAILTO=you@example.org node dev/serve.mjs`
+- Locally, real APIs: `ANTHROPIC_API_KEY=… node dev/serve.mjs` (optionally `REFCHECK_MAILTO=you@example.org` to use Crossref's polite pool)
 
 ## Tests and evaluation
 
 ```
-npm test                                  # 11 unit/integration tests, no network
+npm test                                  # 12 unit/integration tests, no network
 node eval/run.mjs --mode replay           # offline regression run on the 200-reference set
-node eval/run.mjs --mode live --mailto …  # the published numbers (real APIs)
+node eval/run.mjs --mode live            # the published numbers (real APIs)
 node eval/run.mjs --mode live --extractor llm   # same, with Claude extraction
 ```
 

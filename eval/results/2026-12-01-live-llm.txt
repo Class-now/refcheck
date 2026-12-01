@@ -1,0 +1,5 @@
+mode=live n=200 time=717.8s (3589 ms/ref)
+fabricated detected (not_found): 58/60 = 96.7%  chimera 100.0%  hard 93.3%
+real refs falsely flagged: 0/100 = 0.0%
+injected errors flagged on the right field (any severity): 38/40 = 95.0% (any mismatch 90.0%)
+unverifiable (upstream unavailable): 2

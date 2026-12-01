@@ -63,6 +63,7 @@ export async function checkReference(rec, ctx) {
 
   const pool = [];
   let doiOwner = null;
+  let doiUnregistered = false;
 
   // 1. Cited DOI → the registry record.
   if (rec.doi) {
@@ -75,7 +76,10 @@ export async function checkReference(rec, ctx) {
     } else if (w === null) {
       const reg = await step('doi.org.handle', rec.doi, () => doiRegistered(ctx, rec.doi));
       if (reg) notes.push('The DOI is registered with a non-Crossref agency; metadata checked by title instead.');
-      else if (reg === false) notes.push('The cited DOI is not registered with any DOI agency.');
+      else if (reg === false) {
+        doiUnregistered = true;
+        notes.push('The cited DOI is not registered with any DOI agency.');
+      }
     }
   }
 
@@ -104,6 +108,17 @@ export async function checkReference(rec, ctx) {
     if (ax) pool.push(...ax);
     const s2 = await step('s2.search', rec.title, () => s2Search(ctx, rec.title));
     if (s2) pool.push(...s2);
+    else if (s2 === undefined) {
+      // The anonymous Semantic Scholar pool answers 429 in bursts. arXiv covers the same gap (preprints,
+      // CS) more slowly; if it answered, the secondary index was consulted and S2's outage does not
+      // block a verdict.
+      const sub = ax !== undefined ? ax : await step('arxiv.search', rec.title, () => arxivSearch(ctx, rec.title));
+      if (sub !== undefined) {
+        if (sub && sub !== ax) pool.push(...sub);
+        unavailable.delete('s2');
+        notes.push('Semantic Scholar was unavailable; arXiv was searched in its place.');
+      }
+    }
   }
   if (looksLikeBook(rec)) {
     const ol = await step('openlibrary.search', rec.isbn || rec.title, () => openLibrarySearch(ctx, { title: rec.title, author: first, isbn: rec.isbn }));
@@ -114,6 +129,12 @@ export async function checkReference(rec, ctx) {
 
   // 5. Nothing matched.
   const nearest = top ? { title: top.work.title, url: top.work.url, score: Number(top.score.toFixed(3)) } : null;
+  // A DOI that no registration agency knows, plus a bibliographic search that answered with no match,
+  // is a positive finding even when a fallback index was down: the citation's own identifier is false.
+  if (doiUnregistered && unavailable.size && cr !== undefined && [...unavailable].every((u) => u === 's2' || u === 'arxiv')) {
+    notes.push(`Not every fallback index answered (${[...unavailable].join(', ')}), but the cited DOI does not exist.`);
+    unavailable.clear();
+  }
   if (unavailable.size) {
     return { verdict: VERDICT.UNVERIFIABLE, confidence: 0, issues: [], notes: [...notes, `Could not reach: ${[...unavailable].join(', ')}.`], nearest, trace, unavailable: [...unavailable] };
   }

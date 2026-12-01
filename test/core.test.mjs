@@ -104,6 +104,22 @@ test('pipeline: verified, wrong DOI, fabricated, and outage are four different v
   assert.equal(down.verdict, 'unverifiable');
 });
 
+test('pipeline: a Semantic Scholar outage is covered by arXiv; an unregistered DOI is a finding on its own', async () => {
+  const corpus = [toCrossrefMessage(TRUTH)];
+  const noDoi = 'Hsu, C. Y., & Yang, M. T. (2023). Lithium-ion batteries and fast charging degradation: New evidence from a randomized controlled trial. Journal of Communication, 17(7), 178-190.';
+  const sub = await checkReference(parseReference(noDoi), ctxFor([], { down: new Set(['api.semanticscholar.org']) }));
+  assert.equal(sub.verdict, 'not_found');
+  assert.match(sub.notes.join(' '), /arXiv was searched in its place/);
+
+  const both = await checkReference(parseReference(noDoi), ctxFor([], { down: new Set(['api.semanticscholar.org', 'export.arxiv.org']) }));
+  assert.equal(both.verdict, 'unverifiable');
+
+  const fakeDoi = `${noDoi} https://doi.org/10.1093/aj5c.2023.90286`;
+  const doiFalse = await checkReference(parseReference(fakeDoi), ctxFor([], { down: new Set(['api.semanticscholar.org', 'export.arxiv.org']) }));
+  assert.equal(doiFalse.verdict, 'not_found');
+  assert.match(doiFalse.notes.join(' '), /cited DOI does not exist/);
+});
+
 test('pipeline: a real DOI attached to a made-up title is reported, not verified', async () => {
   const corpus = [toCrossrefMessage(TRUTH)];
   const cite = 'Doe, J. (2017). Neural bird migration under quantum fields. Water Resources Research, 53(11), 1-9. https://doi.org/10.1002/2017wr021253';
