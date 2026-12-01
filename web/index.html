@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RefCheck</title>
+<meta name="description" content="Paste a reference list. RefCheck checks every entry against Crossref, arXiv, Semantic Scholar and Open Library and tells you which ones do not exist or are cited wrongly.">
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d1d1b; --muted: #6b6a66; --line: #e3e0d8; --card: #ffffff;
+    --ok: #1f7a4d; --ok-bg: #e6f4ec; --warn: #9a5b00; --warn-bg: #fdf1dc;
+    --bad: #b3261e; --bad-bg: #fbe7e5; --unk: #4b5563; --unk-bg: #eceef1; --accent: #2f4f9f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161614; --fg: #ecebe6; --muted: #a3a19a; --line: #34332f; --card: #1f1f1c;
+      --ok: #6fd3a0; --ok-bg: #18301f; --warn: #f2bd5c; --warn-bg: #352a12; --bad: #ff8a80; --bad-bg: #3a1a18;
+      --unk: #c3c8d0; --unk-bg: #2a2d31; --accent: #9db4ff;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161614; --fg: #ecebe6; --muted: #a3a19a; --line: #34332f; --card: #1f1f1c;
+    --ok: #6fd3a0; --ok-bg: #18301f; --warn: #f2bd5c; --warn-bg: #352a12; --bad: #ff8a80; --bad-bg: #3a1a18;
+    --unk: #c3c8d0; --unk-bg: #2a2d31; --accent: #9db4ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .lede { color: var(--muted); margin: 0 0 20px; max-width: 62ch; }
+  textarea { width: 100%; min-height: 190px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0 22px; }
+  button { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .55; cursor: progress; }
+  label { color: var(--muted); font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+  .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 28px; }
+  .pill { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .verified { color: var(--ok); background: var(--ok-bg); }
+  .mismatch { color: var(--warn); background: var(--warn-bg); }
+  .not_found { color: var(--bad); background: var(--bad-bg); }
+  .unverifiable, .pending { color: var(--unk); background: var(--unk-bg); }
+  .meta { color: var(--muted); font-size: 13px; }
+  ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .head { display: flex; gap: 10px; align-items: flex-start; }
+  .num { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 2ch; }
+  .raw { flex: 1; overflow-wrap: anywhere; }
+  .issues { margin: 8px 0 0 calc(2ch + 10px); display: grid; gap: 4px; font-size: 14px; }
+  .issue b { text-transform: uppercase; font-size: 11px; letter-spacing: .04em; margin-right: 6px; }
+  .issue .c { color: var(--bad); } .issue .f { color: var(--ok); }
+  details { margin: 6px 0 0 calc(2ch + 10px); font-size: 13px; color: var(--muted); }
+  details code { font-size: 12px; overflow-wrap: anywhere; }
+  a { color: var(--accent); }
+  footer { margin-top: 36px; color: var(--muted); font-size: 13px; }
+  .err { color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1>RefCheck</h1>
+  <p class="lede">Paste a reference list. Every entry is looked up in Crossref, the DOI registry, arXiv, Semantic Scholar and Open Library. You get back which references <strong>do not exist</strong>, which are <strong>cited wrongly</strong> (wrong year, misspelt author, wrong DOI, wrong journal) and a link to the record each verdict is based on.</p>
+
+  <textarea id="text" spellcheck="false" placeholder="[1] A. Vaswani, N. Shazeer, … &quot;Attention is all you need,&quot; …"></textarea>
+  <div class="bar">
+    <button class="primary" id="go">Check references</button>
+    <button id="sample">Load a sample (real, wrong and fabricated)</button>
+    <label><input type="checkbox" id="llm" checked> LLM field extraction</label>
+    <span class="meta" id="status"></span>
+  </div>
+
+  <div class="summary" id="summary"></div>
+  <ol id="out"></ol>
+
+  <footer>
+    Verdicts come from bibliographic records, never from the language model: the model only splits each citation into fields, and any field it returns that is not in your text is discarded.
+    “Could not check” means an upstream service was unavailable; it is never counted as “not found”.
+    Up to 50 references per list. <a href="https://github.com/Class-now/refcheck" id="repo">Source and evaluation</a>.
+  </footer>
+</main>
+<script>
+const API = new URLSearchParams(location.search).get('api') || window.REFCHECK_API || (location.hostname.endsWith('github.io') ? 'https://refcheck.shotaro-takakura.workers.dev' : '');
+const LABEL = { verified: 'Verified', mismatch: 'Cited wrongly', not_found: 'Not found', unverifiable: 'Could not check', pending: 'Checking…' };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const SAMPLE = [
+  'D. Klotz, M. Herrnegger, K. Schulz, "Symbolic Regression for the Estimation of Transfer Functions of Hydrological Models," Water Resources Research, vol. 53, no. 11, pp. 9402-9423, 2017. DOI: 10.1002/2017wr021253.',
+  'Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention is all you need. arXiv:1706.03762.',
+  'Lapenna, Domenico, and Franco Cuccurullo. "Gastroprotective effect to zine." Digestive Diseases and Sciences, vol. 39, no. 9, 1996, pp. 1882-1883. doi:10.1007/bf02088119.',
+  'Hsu, C. Y., Yang, M. T., & Fitriani, A. d. (2023). Lithium-ion batteries and fast charging degradation: New evidence from a randomized controlled trial. Journal of Communication, 17(7), 178-190. https://doi.org/10.1093/aj5c.2023.90286',
+].map((s, i) => `[${i + 1}] ${s}`).join('\n');
+
+$('sample').onclick = () => { $('text').value = SAMPLE; };
+
+function renderSummary(counts, extra) {
+  $('summary').innerHTML = Object.entries(counts).filter(([, n]) => n)
+    .map(([k, n]) => `<span class="pill ${k}">${n} ${LABEL[k]}</span>`).join('') + (extra ? `<span class="meta">${extra}</span>` : '');
+}
+
+function renderItem(li, i, raw, r) {
+  const v = r?.verdict || 'pending';
+  let html = `<div class="head"><span class="num">${i + 1}</span><span class="raw">${esc(raw)}</span><span class="pill ${v}">${LABEL[v]}</span></div>`;
+  if (r) {
+    const rows = [];
+    for (const x of r.issues || []) rows.push(`<div class="issue"><b>${esc(x.field)}</b>${x.severity === 'minor' ? '(minor) ' : ''}cited “<span class="c">${esc(x.cited)}</span>” · record says “<span class="f">${esc(x.found)}</span>” ${x.note ? `<span class="meta">${esc(x.note)}</span>` : ''}</div>`);
+    for (const n of r.notes || []) rows.push(`<div class="meta">${esc(n)}</div>`);
+    if (r.match) rows.push(`<div class="meta">Record: <a href="${esc(r.match.url)}" target="_blank" rel="noopener">${esc(r.match.title)}</a> (${esc(r.match.source)}, ${esc(r.match.year ?? '')})</div>`);
+    if (r.nearest) rows.push(`<div class="meta">Closest record found (not a match, score ${r.nearest.score}): <a href="${esc(r.nearest.url)}" target="_blank" rel="noopener">${esc(r.nearest.title)}</a></div>`);
+    if (rows.length) html += `<div class="issues">${rows.join('')}</div>`;
+    if (r.trace?.length) html += `<details><summary>Agent trace (${r.trace.length} tool calls)</summary>${r.trace.map((t) => `<div><code>${esc(t.tool)}(${esc(typeof t.input === 'string' ? t.input : JSON.stringify(t.input))})</code> → ${esc(t.outcome)} <span>${t.ms} ms</span></div>`).join('')}</details>`;
+  }
+  li.innerHTML = html;
+}
+
+$('go').onclick = async () => {
+  const text = $('text').value.trim();
+  if (!text) return;
+  $('go').disabled = true; $('out').innerHTML = ''; $('summary').innerHTML = ''; $('status').textContent = 'Reading the list…';
+  const counts = { verified: 0, mismatch: 0, not_found: 0, unverifiable: 0 };
+  let items = [];
+  try {
+    const res = await fetch(`${API}/api/check`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, extractor: $('llm').checked ? 'llm' : 'regex' }) });
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `HTTP ${res.status}`);
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let nl;
+      while ((nl = buf.indexOf('\n')) >= 0) {
+        const msg = JSON.parse(buf.slice(0, nl)); buf = buf.slice(nl + 1);
+        if (msg.type === 'parsed') {
+          items = msg.refs.map((ref, i) => { const li = document.createElement('li'); renderItem(li, i, ref.raw); $('out').appendChild(li); return { li, raw: ref.raw }; });
+          $('status').textContent = `Checking ${msg.refs.length} references${msg.truncated ? ` (first 50 of ${msg.total})` : ''}…`;
+        } else if (msg.type === 'result') {
+          counts[msg.result.verdict]++;
+          renderItem(items[msg.i].li, msg.i, items[msg.i].raw, msg.result);
+          renderSummary(counts);
+        } else if (msg.type === 'done') {
+          $('status').textContent = '';
+          renderSummary(counts, `${(msg.ms / 1000).toFixed(1)} s · LLM cost $${msg.usd.toFixed(4)}`);
+        } else if (msg.type === 'error') throw new Error(msg.message);
+      }
+    }
+  } catch (e) {
+    $('status').innerHTML = `<span class="err">${esc(e.message)}</span>`;
+  } finally {
+    $('go').disabled = false;
+  }
+};
+</script>
+</body>
+</html>

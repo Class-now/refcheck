@@ -1,0 +1,11 @@
+name = "refcheck"
+main = "worker/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Pages origin of the demo (GitHub Pages). Use "*" while developing locally.
+ALLOWED_ORIGIN = "https://class-now.github.io"
+# CROSSREF_MAILTO is set as a secret (not published): wrangler secret put CROSSREF_MAILTO
+# ANTHROPIC_API_KEY: wrangler secret put ANTHROPIC_API_KEY
+# S2_API_KEY (optional): wrangler secret put S2_API_KEY

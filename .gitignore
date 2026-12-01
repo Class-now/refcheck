@@ -1,0 +1,4 @@
+node_modules/
+.wrangler/
+*.local.jsonl
+*.local.log

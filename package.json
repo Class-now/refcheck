@@ -1,0 +1,16 @@
+{
+  "name": "refcheck",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks that every reference in a bibliography exists and is cited correctly.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "eval:replay": "node eval/run.mjs --mode replay",
+    "eval:live": "node eval/run.mjs --mode live"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0"
+  },
+  "engines": { "node": ">=20" }
+}
