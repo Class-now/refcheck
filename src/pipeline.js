@@ -1,6 +1,6 @@
 // The verification agent: a fixed plan over tools (DOI resolver, bibliographic search, arXiv,
 // Semantic Scholar, Open Library) with an explicit trace. The LLM only extracts fields; every
-// verdict below is computed from upstream records, so each claim carries a link a human can open.
+// verdict below uses upstream evidence and preserves the lookup trace.
 
 import { SourceUnavailable } from './limiter.js';
 import { crossrefDoi, crossrefSearch, doiRegistered, arxivById, arxivSearch, s2Search, openLibrarySearch } from './sources.js';
@@ -93,7 +93,7 @@ export async function checkReference(rec, ctx) {
   }
 
   if (!rec.title) {
-    return { verdict: unavailable.size ? VERDICT.UNVERIFIABLE : VERDICT.NOT_FOUND, confidence: 0, issues: [], notes: [...notes, 'No title could be extracted.'], trace, unavailable: [...unavailable] };
+    return { verdict: VERDICT.UNVERIFIABLE, confidence: 0, issues: [], notes: [...notes, 'No title could be extracted. Include the title or a resolvable DOI or arXiv ID.'], trace, unavailable: [...unavailable] };
   }
 
   // 3. Bibliographic search (title + first author + year; not the cited venue, which may be the error).
@@ -143,7 +143,7 @@ export async function checkReference(rec, ctx) {
   if (unavailable.size) {
     return { verdict: VERDICT.UNVERIFIABLE, confidence: 0, issues: [], notes: [...notes, `Could not reach: ${[...unavailable].join(', ')}.`], nearest, trace, unavailable: [...unavailable] };
   }
-  if (doiOwner) notes.push('The cited title was not found anywhere; the DOI appears to have been attached to a non-existent work.');
+  if (doiOwner) notes.push('The cited title did not match a record in the sources searched.');
   return { verdict: VERDICT.NOT_FOUND, confidence: Number((1 - (top?.score ?? 0)).toFixed(3)), issues: [], notes, nearest, trace };
 }
 

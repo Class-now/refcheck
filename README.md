@@ -1,15 +1,15 @@
 # RefCheck
 
-**Paste a reference list; find out which references don't exist and which are cited wrongly — with a link to the record behind every verdict.**
+**Paste a reference list to find citation errors, see which references could not be matched, and inspect the lookup evidence.**
 
 Language models write plausible references that do not exist, and students and reviewers rarely have time to click through forty DOIs. RefCheck checks each reference against Crossref, the DOI registry, arXiv, Semantic Scholar and Open Library, and returns one of:
 
 | verdict | meaning |
 |---|---|
-| **Verified** | the work exists and the citation matches its record |
+| **Verified** | a record matched and the fields checked had no major discrepancies |
 | **Cited wrongly** | the work exists, but the year / first author / title / venue / DOI in the citation is wrong — shown side by side with the record |
-| **Not found** | no source has this work (and, when relevant: "the DOI is not registered anywhere" or "the DOI belongs to a different paper") |
-| **Could not check** | an upstream service was down; never counted as "not found" |
+| **Not found** | no matching record was found in the sources searched |
+| **Could not check** | the citation lacked enough information or an upstream service was unavailable |
 
 The language model only splits citations into fields, under a JSON schema, and any field it returns that is not literally in your text is thrown away. Every verdict is computed from bibliographic records. Details: [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -28,7 +28,7 @@ Three Claude models were asked, with no tools, for six journal articles on each 
 | claude-sonnet-5-5 | 30 | – | – | 30 / 30 |
 | **all** | **84** | **10 / 10** | **18 / 18** | **52 / 52** |
 
-Nothing fabricated or wrong was reported as **Verified**, and nothing came back "Could not check". The parser and Claude extraction give the same table. "Flagged" means reported **Cited wrongly** with the wrong fields shown (13 of 18 with Claude extraction, 14 with the parser) or **Not found** (the other 4–5: real papers cited with a wrong title *and* a wrong journal or DOI, so nothing in the citation identifies the work any more). What the models got wrong is the reason a checker has to compare fields, not just look titles up: claude-haiku-5-5 invented no papers, but 8 of its 30 references were real papers cited wrongly — mostly a correct title with a DOI that belongs to a different paper, and one list of 19 authors whose last 11 are not on the paper. Across the three models, four more had only a wrong given name or issue number (not scored).
+None of the 28 references labelled fabricated or substantially wrong was reported as **Verified**. Four references with minor errors were excluded from scoring and were reported as **Verified**. The parser and Claude extraction give the same aggregate scores. "Flagged" means reported **Cited wrongly** with the wrong fields shown (13 of 18 with Claude extraction, 14 with the parser) or **Not found** (the other 4–5: real papers cited with a wrong title and a wrong journal or DOI).
 
 These are the numbers after fixing what the first run on this tier exposed. **First run: 10 / 10, 16 / 18, 49 / 52** — it missed a co-author swap (co-authors were not checked), the 19-author list, British vs American spelling ("sulphonamide"), an MLA "article 1870" read as the year, and a book matched to a review of that book. Each fix has a test, and the 200-reference set below was re-run afterwards with no regressions.
 
@@ -41,11 +41,12 @@ Run against the live services from a home connection without a Crossref contact 
 | fabricated references reported **Not found** (n = 60) | **60 / 60** (100%) | **60 / 60** (100%) |
 | — `hard` tier / `chimera` tier | 100% / 100% | 100% / 100% |
 | real references falsely flagged (n = 100) | **0 / 100** | **0 / 100** |
-| injected errors flagged on the right field (n = 40) | 39 / 40 (97.5%) | 39 / 40 (97.5%) |
+| injected errors detected on the right field, including minor issues (n = 40) | 39 / 40 (97.5%) | 39 / 40 (97.5%) |
+| injected errors shown as **Cited wrongly** (n = 40) | 37 / 40 (92.5%) | 37 / 40 (92.5%) |
 | could not check (upstream unavailable) | 0 | 0 |
 | fabricated references reported as **Verified** | **0** | **0** |
 
-Both columns are from runs after the tier-4 fixes. In earlier runs (before the limiter fixes) some fabricated references came back "Could not check" when Semantic Scholar and arXiv were both rate-limiting — never "Verified" — so differences between runs are mostly upstream availability. Raw per-reference results: [`eval/results/`](eval/results/). This set's citations are machine-formatted, which is why the parser alone does as well as the model here; the model earns its place on messy, hand-typed lists.
+Both columns are from runs after the tier-4 fixes. Early runs returned "Could not check" for some fabricated references when Semantic Scholar and arXiv were both rate-limiting. The two extraction modes achieved the same aggregate scores on these datasets. A separate test on hand-typed lists would measure the benefit of model extraction. Raw per-reference results: [`eval/results/`](eval/results/).
 
 ## Try it
 
@@ -56,7 +57,7 @@ Both columns are from runs after the tier-4 fixes. In earlier runs (before the l
 ## Tests and evaluation
 
 ```
-npm test                                  # 14 unit/integration tests, no network
+npm test                                  # unit/integration tests, no network
 node eval/run.mjs --mode replay           # offline regression run on the 200-reference set
 node eval/run.mjs --mode live            # the published numbers (real APIs)
 node eval/run.mjs --mode live --extractor llm   # same, with Claude extraction

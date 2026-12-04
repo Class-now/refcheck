@@ -22,7 +22,7 @@ The language model does exactly one thing: split a citation into fields (`src/ex
 - **Structured output.** The request carries a JSON schema (`output_config.format`), so the response is always parseable — no regex scraping of model text.
 - **Grounding.** Every returned field must occur in the citation text (normalised for case, punctuation and diacritics). A field that does not — a "corrected" title, an invented DOI, a co-author the citation never named — is dropped and the deterministic parser's value is used instead (`mergeGrounded`). The UI shows which fields were dropped.
 
-Everything after extraction is deterministic. Verdicts are computed from upstream records, never generated, so every claim RefCheck makes carries a link a human can open. This is the property that matters for a tool whose job is to catch *generated* references: an LLM that verifies citations by judging plausibility fails on exactly the fabricated-but-plausible references it is supposed to catch.
+Everything after extraction is deterministic. RefCheck shows the lookup trace and links available records, so a reader can inspect the evidence behind the verdict.
 
 If the LLM call fails (outage, refusal, missing key) the batch silently falls back to the parser (`extractor: "regex"`), so the tool degrades instead of breaking.
 
@@ -35,6 +35,7 @@ A fixed plan, not a free-form agent loop — cheaper, reproducible, and every st
    - Found but the title does not agree → remember "the DOI belongs to *X*" and keep searching for the cited title. A real DOI attached to a non-existent paper is a common fabrication pattern.
    - Not in Crossref → ask the doi.org handle API, which answers for every registration agency (DataCite, JaLC, mEDRA…). "Not registered anywhere" is reported as such.
 2. **Cited arXiv id** → arXiv API.
+   If neither identifier produced a match and no title could be extracted, return `unverifiable`.
 3. **Bibliographic search** → Crossref `query.bibliographic` with title + first author + year. The cited venue is deliberately left out of the query: it may be the error.
 4. **Fallbacks** for what Crossref covers poorly → Semantic Scholar (CS venues, preprints), arXiv title search, Open Library for books. A cited book is not settled by a journal record that shares its title (a review of the book has the same title); Open Library is asked first, and a catalogue title without the subtitle counts as the same title.
 5. **Nothing matched** → `not_found`, unless any source was unavailable → `unverifiable`.

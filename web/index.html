@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RefCheck</title>
-<meta name="description" content="Paste a reference list. RefCheck checks every entry against Crossref, arXiv, Semantic Scholar and Open Library and tells you which ones do not exist or are cited wrongly.">
+<meta name="description" content="Paste a reference list to check it against Crossref, arXiv, Semantic Scholar and Open Library and see citation errors and lookup evidence.">
 <style>
   :root {
     --bg: #fbfaf7; --fg: #1d1d1b; --muted: #6b6a66; --line: #e3e0d8; --card: #ffffff;
@@ -59,7 +59,7 @@
 <body>
 <main>
   <h1>RefCheck</h1>
-  <p class="lede">Paste a reference list. Every entry is looked up in Crossref, the DOI registry, arXiv, Semantic Scholar and Open Library. You get back which references <strong>do not exist</strong>, which are <strong>cited wrongly</strong> (wrong year, misspelt author, wrong DOI, wrong journal) and a link to the record each verdict is based on.</p>
+  <p class="lede">Paste a reference list. RefCheck searches bibliographic indexes, flags citation errors, and shows the record links and lookup history available for each reference.</p>
 
   <textarea id="text" spellcheck="false" placeholder="[1] A. Vaswani, N. Shazeer, … &quot;Attention is all you need,&quot; …"></textarea>
   <div class="bar">
@@ -74,7 +74,7 @@
 
   <footer>
     Verdicts come from bibliographic records, never from the language model: the model only splits each citation into fields, and any field it returns that is not in your text is discarded.
-    “Could not check” means an upstream service was unavailable; it is never counted as “not found”.
+    “Could not check” means the citation lacked enough information or a service was unavailable.
     Up to 50 references per list. <a href="https://github.com/Class-now/refcheck" id="repo">Source and evaluation</a>.
   </footer>
 </main>

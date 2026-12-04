@@ -104,6 +104,18 @@ test('pipeline: verified, wrong DOI, fabricated, and outage are four different v
   assert.equal(down.verdict, 'unverifiable');
 });
 
+test('pipeline: incomplete references are unverifiable unless a cited identifier resolves', async () => {
+  const ctx = ctxFor([toCrossrefMessage(TRUTH)]);
+  const incomplete = await checkReference(parseReference('Smith, J. (2020).'), ctx);
+  assert.equal(incomplete.verdict, 'unverifiable');
+  assert.deepEqual(incomplete.trace, []);
+  assert.match(incomplete.notes[0], /Include the title/);
+
+  const doiOnly = await checkReference(parseReference(`https://doi.org/${TRUTH.doi}`), ctx);
+  assert.equal(doiOnly.verdict, 'verified');
+  assert.equal(doiOnly.matchedBy, 'doi');
+});
+
 test('venue: one word shared with an event name is not agreement; a venue swallowed by the parser is', () => {
   const work = { title: 'On exponential ergodicity', authors: [{ family: 'Czapla' }], years: [2020], venues: ['AIP Conference Proceedings', 'International Conference of Numerical Analysis and Applied Mathematics'], source: 'crossref' };
   const wrong = compare({ title: 'On exponential ergodicity', authors: [{ family: 'Czapla' }], year: 2020, venue: 'Journal of Policy Analysis and Management' }, work);
